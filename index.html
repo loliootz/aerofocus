@@ -228,7 +228,7 @@ function runPhase(fase,list,blok,done){
   }
   function answer(resp){
     if(!accepting)return;accepting=false;
-    const rt=Math.round(performance.now()-t0), ok=resp===cur.side;
+    const rt=Math.round((performance.now()-t0)*100)/100, ok=resp===cur.side;
     state.data.push({kode:state.peserta.kode,urutan_blok:state.blockOrder.join('>'),fase,blok:blok||0,no_trial:i+1,
       kemiripan:cur.sim,jumlah_pengganggu:cur.n,posisi_target:cur.side,respons:resp,benar:ok?1:0,rt_ms:rt,waktu:new Date().toISOString()});
     stage.innerHTML=blank;
@@ -256,7 +256,7 @@ function summary(){
   return Object.keys(out).sort().map(k=>{
     const rows=out[k],acc=rows.reduce((s,r)=>s+r.benar,0)/rows.length;
     const rts=rows.filter(r=>r.benar&&r.rt_ms>=CONFIG.MIN_RT&&r.rt_ms<=CONFIG.MAX_RT).map(r=>r.rt_ms);
-    const m=rts.length?Math.round(rts.reduce((a,b)=>a+b,0)/rts.length):'-';
+    const m=rts.length?Math.round(rts.reduce((a,b)=>a+b,0)/rts.length*100)/100:'-';
     const [s,n]=k.split('|');return {s,n,m,acc:Math.round(acc*100),jml:rows.length};
   });
 }
